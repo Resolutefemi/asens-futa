@@ -29,7 +29,7 @@ const EVENTS = [
     tag: "Learn · On campus",
     icon: BookOpen,
     title: "Academic Tutorials & Study Groups",
-    body: "Peer-led tutorials on the courses that trip people up, plus exam prep and study circles so no Software Engineering student at FUTA has to struggle alone.",
+    body: "Peer led tutorials on the courses that trip people up, plus exam prep and study circles so no Software Engineering student at FUTA has to struggle alone.",
   },
   {
     tag: "Mentorship",
@@ -41,13 +41,13 @@ const EVENTS = [
     tag: "Bootcamps",
     icon: Code,
     title: "Tech Bootcamps & Coding Workshops",
-    body: "Hands-on sessions led by our Director of Software, taking members from first commit to deployed project across web, mobile, cloud and AI tracks.",
+    body: "Hands on sessions led by our Director of Software, taking members from first commit to deployed project across web, mobile, cloud and AI tracks.",
   },
   {
     tag: "Flagship",
     icon: Trophy,
     title: "Annual Hackathon & Tech Week",
-    body: "Our flagship event. A week of talks, workshops, exhibitions and a build sprint where teams ship a working product against the clock — with prizes on the line.",
+    body: "Our flagship event. A week of talks, workshops, exhibitions and a build sprint where teams ship a working product against the clock, with prizes on the line.",
   },
 ];
 
@@ -93,25 +93,20 @@ export default async function HomePage() {
       <section id="top" className="hero-grid border-b border-border">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-              Association of Software Engineering Students · FUTA
-            </div>
-
-            <h1 className="font-display mt-5 text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-6xl">
+            <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-6xl">
               The home of software engineering at FUTA.
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
               We are the students who design the systems, ship the apps and build
-              the future of software — one department, one community. ASENS exists
+              the future of software, one department, one community. ASENS exists
               so that nobody here has to build alone.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/launchpad"
-                className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-all hover:opacity-90 active:scale-[0.98]"
+                className="liquid-btn group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
               >
                 <Rocket className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
                 Builder of the Week
@@ -142,8 +137,8 @@ export default async function HomePage() {
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                   </div>
                   <span className="font-mono text-xs text-zinc-400">chapter.ts</span>
-                  <span className="font-mono text-[10px] uppercase tracking-widest text-emerald-400">
-                    LIVE
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                    FUTA
                   </span>
                 </div>
                 <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-300 sm:p-5 sm:text-[13px]">
@@ -159,7 +154,7 @@ export default async function HomePage() {
                   <span>ASENS · Akure, Nigeria</span>
                   <Link
                     href="/launchpad"
-                    className="inline-flex items-center gap-1 text-emerald-400 hover:underline"
+                    className="inline-flex items-center gap-1 text-zinc-200 hover:underline"
                   >
                     Open Launchpad <ArrowRight className="h-3 w-3" />
                   </Link>
@@ -170,17 +165,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Live Builder of the Week Spotlight */}
+      {/* 2. Builder of the Week Spotlight */}
       <section className="border-b border-border bg-card/40 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                Builder of the Week · {projects.length}{" "}
-                {projects.length === 1 ? "build" : "builds"} live
-              </div>
-              <h2 className="font-display mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
+              <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                 Ship your build. Claim the week.
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -190,7 +180,7 @@ export default async function HomePage() {
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <Link
                   href="/launchpad"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+                  className="liquid-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
                 >
                   View full leaderboard <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -239,7 +229,7 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/submit"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+                className="liquid-btn inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
               >
                 <Rocket className="h-4 w-4" />
                 Launch first build
@@ -253,7 +243,7 @@ export default async function HomePage() {
       <section id="about" className="scroll-mt-20 border-b border-border py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               About the chapter
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
@@ -261,7 +251,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
               ASENS is the Association of Software Engineering Students, Federal
-              University of Technology, Akure — the recognised voice of Software
+              University of Technology, Akure. It is the recognised voice of Software
               Engineering undergraduates on campus, and the engine behind our
               academic, technical and social life.
             </p>
@@ -272,7 +262,7 @@ export default async function HomePage() {
               {
                 icon: Compass,
                 title: "Our mission",
-                body: "To represent every computing student at FUTA, and to turn a shared timetable into a genuine community — one where knowledge, opportunities and encouragement move freely between levels.",
+                body: "To represent every computing student at FUTA, and to turn a shared timetable into a genuine community where knowledge, opportunities and encouragement move freely between levels.",
               },
               {
                 icon: Sparkle,
@@ -282,11 +272,11 @@ export default async function HomePage() {
               {
                 icon: TerminalWindow,
                 title: "How we work",
-                body: "Student-led and practical. Every programme we run is built by executives who are still in the lecture halls, so it answers what members actually need this semester.",
+                body: "Student led and practical. Every programme we run is built by executives who are still in the lecture halls, so it answers what members actually need this semester.",
               },
             ].map((item) => (
               <div key={item.title} className="glass rounded-3xl p-6">
-                <item.icon className="h-5 w-5 text-accent" />
+                <item.icon className="h-5 w-5 text-foreground/80" />
                 <h3 className="font-display mt-4 text-lg font-bold tracking-tight">
                   {item.title}
                 </h3>
@@ -307,7 +297,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                 Initiatives &amp; events
               </p>
               <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
@@ -333,7 +323,7 @@ export default async function HomePage() {
                   <span className="rounded-full border border-border bg-muted px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                     {ev.tag}
                   </span>
-                  <ev.icon className="h-5 w-5 text-accent" />
+                  <ev.icon className="h-5 w-5 text-foreground/80" />
                 </div>
                 <h3 className="font-display mt-4 text-lg font-bold tracking-tight sm:text-xl">
                   {ev.title}
@@ -351,7 +341,7 @@ export default async function HomePage() {
                 Got an idea for an event or want to showcase a project?
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                Members propose workshops, talks and competitions every semester — and you can ship on Builder of the Week anytime.
+                Members propose workshops, talks and competitions every semester, and you can ship on Builder of the Week anytime.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2.5">
@@ -363,7 +353,7 @@ export default async function HomePage() {
               </a>
               <Link
                 href="/submit"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+                className="liquid-btn inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold"
               >
                 Launch a build
               </Link>
@@ -376,7 +366,7 @@ export default async function HomePage() {
       <section id="excos" className="scroll-mt-20 border-b border-border py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               Executive council
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
@@ -384,7 +374,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Ten executives elected by Software Engineering students, for
-              Software Engineering students. Find them around campus — they would
+              Software Engineering students. Find them around campus. They would
               rather hear from you than not.
             </p>
           </div>
@@ -404,7 +394,7 @@ export default async function HomePage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                     {exco.role}
                   </p>
                   <h3 className="font-display mt-1.5 text-base font-bold tracking-tight">
@@ -424,7 +414,7 @@ export default async function HomePage() {
       <section id="community" className="scroll-mt-20 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               Join the community
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
@@ -432,7 +422,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Announcements, past questions, internship leads, project partners
-              and a lot of late-night debugging. Every channel is free and open
+              and a lot of late night debugging. Every channel is free and open
               to all Software Engineering students at FUTA.
             </p>
           </div>
@@ -443,7 +433,7 @@ export default async function HomePage() {
                 key={ch.name}
                 className="glass flex items-start gap-3.5 rounded-2xl p-5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-muted/60 text-foreground">
                   <ChatCircleDots className="h-5 w-5" />
                 </div>
                 <div>
@@ -456,7 +446,7 @@ export default async function HomePage() {
 
           <div className="glass mt-8 flex flex-col justify-between gap-6 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
             <div className="flex items-start gap-4">
-              <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent sm:flex">
+              <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted/60 text-foreground sm:flex">
                 <UsersThree className="h-5 w-5" />
               </div>
               <div>
@@ -479,7 +469,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/launchpad"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+                className="liquid-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
               >
                 Explore Launchpad
               </Link>

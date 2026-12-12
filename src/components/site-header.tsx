@@ -63,7 +63,7 @@ export function SiteHeader({ viewer }: { viewer: ViewerProp }) {
           <div className="flex items-center gap-2">
             <Link
               href="/submit"
-              className="hidden items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90 sm:inline-flex"
+              className="liquid-btn hidden items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold sm:inline-flex"
             >
               <Plus className="h-3.5 w-3.5" weight="bold" />
               Launch

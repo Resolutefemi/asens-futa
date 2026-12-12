@@ -27,11 +27,7 @@ export function Hero({
         <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
           <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                Weekly Leaderboard · {totalBuilds} {totalBuilds === 1 ? "build" : "builds"} live
-              </div>
-              <h1 className="font-display mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+              <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 Welcome back, {firstName}.
               </h1>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -41,7 +37,7 @@ export function Hero({
               <div className="mt-6 flex flex-wrap items-center gap-2.5">
                 <Link
                   href="/submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+                  className="liquid-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
                 >
                   <Plus className="h-4 w-4" weight="bold" />
                   Launch a build
@@ -93,7 +89,7 @@ export function Hero({
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
           <Link
             href="/submit"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition-all hover:opacity-90 active:scale-[0.98]"
+            className="liquid-btn group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
           >
             <Rocket className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
             Launch a Project

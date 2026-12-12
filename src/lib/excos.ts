@@ -81,7 +81,7 @@ export const DISCIPLINE_TRACKS: DisciplineTrack[] = [
     code: "WEB",
     name: "Web Engineering",
     description:
-      "Designing and building for the browser and beyond — front-end interfaces, back-end APIs and everything in between, shipped to real users.",
+      "Designing and building for the browser and beyond: frontend interfaces, backend APIs and everything in between, shipped to real users.",
     snippetTitle: "traverse.py",
     snippet: [
       "from collections import deque",
@@ -97,10 +97,10 @@ export const DISCIPLINE_TRACKS: DisciplineTrack[] = [
     name: "Cloud & DevOps",
     description:
       "Automating builds, containerizing services, and keeping deployments reliable with CI/CD pipelines, observability, and cloud infrastructure.",
-    snippetTitle: "release — main",
+    snippetTitle: "release · main",
     snippet: [
       "✓ Install dependencies       12s",
-      "✓ Type-check & lint          31s",
+      "✓ Type check & lint          31s",
       "✓ Unit + integration tests   1m 04s",
       "● Build container image      running",
       "○ Deploy to production       queued",
@@ -110,8 +110,8 @@ export const DISCIPLINE_TRACKS: DisciplineTrack[] = [
     code: "SEC",
     name: "Cyber Security",
     description:
-      "Auditing applications, hardening campus systems, and practicing defensive and offensive security through hands-on labs and CTFs.",
-    snippetTitle: "zsh — recon",
+      "Auditing applications, hardening campus systems, and practicing defensive and offensive security through hands on labs and CTFs.",
+    snippetTitle: "zsh · recon",
     snippet: [
       "$ nmap -sV --top-ports 20 10.0.4.17",
       "22/tcp   open  ssh    OpenSSH 9.6",
@@ -124,13 +124,13 @@ export const DISCIPLINE_TRACKS: DisciplineTrack[] = [
     code: "NET",
     name: "Networks & Systems",
     description:
-      "Understanding how packets, protocols, operating systems, and distributed nodes communicate under real-world latency and load.",
-    snippetTitle: "cluster-01",
+      "Understanding how packets, protocols, operating systems, and distributed nodes communicate under real world latency and load.",
+    snippetTitle: "cluster 01",
     snippet: [
       "Uptime: 99.98%   p95 latency: 42ms",
       "Nodes:  12 / 12  healthy",
-      "✓ lecture-hall-ap-04 back online",
-      "✓ nightly backup verified — 1.4 TB",
+      "✓ lecture hall ap 04 back online",
+      "✓ nightly backup verified (1.4 TB)",
     ],
   },
   {

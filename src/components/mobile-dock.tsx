@@ -44,7 +44,7 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
               key={item.href}
               href={item.href}
               aria-label="Submit a project"
-              className="mx-1 flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg transition-transform hover:scale-105 active:scale-95"
+              className="liquid-btn mx-1 flex h-11 w-11 items-center justify-center rounded-full"
             >
               <Icon className="h-5 w-5" weight="bold" />
             </Link>

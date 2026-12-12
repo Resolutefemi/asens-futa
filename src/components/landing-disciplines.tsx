@@ -52,7 +52,7 @@ export function LandingDisciplines() {
                     className={cn(
                       "rounded-lg px-2 py-1 font-mono text-[11px] font-semibold tracking-wider",
                       selected
-                        ? "bg-accent text-accent-foreground"
+                        ? "liquid-btn"
                         : "bg-muted text-muted-foreground"
                     )}
                   >
