@@ -91,9 +91,9 @@ export default async function HomePage() {
     <div>
       {/* 1. Hero */}
       <section id="top" className="hero-grid border-b border-border">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] sm:text-6xl">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 lg:col-span-7">
+            <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
               The home of software engineering at FUTA.
             </h1>
 
@@ -127,8 +127,8 @@ export default async function HomePage() {
           </div>
 
           {/* Interactive chapter card */}
-          <div className="lg:col-span-5">
-            <div className="glass rounded-3xl p-4 sm:p-5">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="glass min-w-0 rounded-3xl p-3.5 sm:p-5">
               <div className="overflow-hidden rounded-2xl border border-border bg-zinc-950 text-zinc-100">
                 <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
                   <div className="flex items-center gap-1.5">
@@ -141,7 +141,7 @@ export default async function HomePage() {
                     FUTA
                   </span>
                 </div>
-                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-300 sm:p-5 sm:text-[13px]">
+                <pre className="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-zinc-300 sm:p-5 sm:text-[13px]">
                   <code>{`const chapter = {
   name: "ASENS",
   campus: "Akure, Ondo",
@@ -166,9 +166,9 @@ export default async function HomePage() {
       </section>
 
       {/* 2. Builder of the Week Spotlight */}
-      <section className="border-b border-border bg-card/40 py-14 sm:py-20">
+      <section className="border-b border-border bg-card/40 py-12 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
+          <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-5 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
                 Ship your build. Claim the week.

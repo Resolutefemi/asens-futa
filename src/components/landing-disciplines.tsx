@@ -30,7 +30,7 @@ export function LandingDisciplines() {
           <div
             role="tablist"
             aria-label="Software engineering disciplines"
-            className="grid gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+            className="grid min-w-0 gap-2 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
           >
             {DISCIPLINE_TRACKS.map((track) => {
               const selected = track.code === active.code;
@@ -67,7 +67,7 @@ export function LandingDisciplines() {
           </div>
 
           {/* Active discipline terminal + description */}
-          <div className="glass rounded-3xl p-5 sm:p-7 lg:col-span-7">
+          <div className="glass min-w-0 rounded-3xl p-4 sm:p-7 lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-border bg-zinc-950 text-zinc-100">
               <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
                 <div className="flex items-center gap-1.5">
@@ -82,7 +82,7 @@ export function LandingDisciplines() {
                   {active.code}
                 </span>
               </div>
-              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-zinc-300 sm:p-5 sm:text-[13px]">
+              <pre className="overflow-x-auto p-3.5 font-mono text-[11px] leading-relaxed text-zinc-300 sm:p-5 sm:text-[13px]">
                 <code>{active.snippet.join("\n")}</code>
               </pre>
             </div>

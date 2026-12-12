@@ -44,23 +44,23 @@ export function Countdown({
   ];
 
   return (
-    <div aria-label={`Time remaining in ${cycleLabel}`}>
+    <div className="w-full sm:w-auto" aria-label={`Time remaining in ${cycleLabel}`}>
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
         {left === null ? "Voting window" : "Voting closes in"}
       </p>
-      <div className="mt-3 flex items-stretch justify-center gap-2 sm:gap-3">
+      <div className="mt-3 flex w-full items-stretch justify-between gap-1 sm:w-auto sm:justify-center sm:gap-3">
         {cells.map(([label, value], i) => (
-          <div key={label} className="flex items-center gap-2 sm:gap-3">
-            <div className="glass flex min-w-[62px] flex-col items-center rounded-2xl px-3 py-2.5 sm:min-w-[74px] sm:px-4">
-              <span className="font-mono text-xl font-medium tabular-nums leading-none sm:text-2xl">
+          <div key={label} className="flex min-w-0 flex-1 items-center gap-1 sm:flex-none sm:gap-3">
+            <div className="glass flex w-full min-w-0 flex-col items-center rounded-2xl px-2 py-2 sm:min-w-[74px] sm:px-4 sm:py-2.5">
+              <span className="font-mono text-lg font-medium tabular-nums leading-none sm:text-2xl">
                 {left ? String(value).padStart(2, "0") : "--"}
               </span>
-              <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-subtle">
+              <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-subtle sm:tracking-[0.2em]">
                 {label}
               </span>
             </div>
             {i < cells.length - 1 && (
-              <span className="font-mono text-lg text-subtle" aria-hidden>
+              <span className="shrink-0 font-mono text-base text-subtle sm:text-lg" aria-hidden>
                 :
               </span>
             )}
