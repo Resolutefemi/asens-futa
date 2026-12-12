@@ -325,13 +325,13 @@ export function VerifyClient({
           </button>
 
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            First time here?{" "}
+            First time here or forgot your password?{" "}
             <button
               type="button"
               onClick={() => setAuthTab("verify")}
               className="font-medium text-foreground underline underline-offset-4"
             >
-              Verify your student ID first
+              Verify your student ID to set or reset it
             </button>
           </p>
         </form>

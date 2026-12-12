@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Gear as SettingsIcon } from "@phosphor-icons/react/ssr";
 import { getCurrentStudent } from "@/lib/auth";
 import { ProfileForm } from "@/components/profile-form";
+import { ChangePasswordForm } from "@/components/change-password-form";
 import { VerifyModalTrigger } from "@/components/verify-modal";
 
 export const dynamic = "force-dynamic";
@@ -64,6 +65,8 @@ export default async function SettingsPage() {
           avatarMediaId: student.avatarMediaId,
         }}
       />
+
+      <ChangePasswordForm hasPassword={Boolean(student.passwordHash)} />
     </div>
   );
 }
