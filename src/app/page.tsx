@@ -82,7 +82,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
           <div className="min-w-0 lg:col-span-7">
             <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-              Software Engineering at FUTA.
+              Association of Software Engineering Students
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
