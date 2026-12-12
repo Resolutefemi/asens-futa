@@ -14,7 +14,11 @@ import {
   UsersThree,
 } from "@phosphor-icons/react/ssr";
 import { getActiveCycle, cycleLabel } from "@/lib/cycles";
-import { getRankedProjectsForCycle, getRecentWinners } from "@/lib/queries";
+import {
+  getPendingProjects,
+  getRankedProjectsForCycle,
+  getRecentWinners,
+} from "@/lib/queries";
 import { getCurrentStudent } from "@/lib/auth";
 import { EXCO_MEMBERS } from "@/lib/excos";
 import { Countdown } from "@/components/countdown";
@@ -22,6 +26,8 @@ import { ProjectCard } from "@/components/project-card";
 import { RecentWinners } from "@/components/recent-winners";
 import { LandingDisciplines } from "@/components/landing-disciplines";
 import { VerifyModalTrigger } from "@/components/verify-modal";
+import { AdminLandingPanel } from "@/components/admin-landing-panel";
+import { HiddenAdminTrigger } from "@/components/hidden-admin-trigger";
 
 export const dynamic = "force-dynamic";
 
@@ -70,9 +76,10 @@ const CHANNELS = [
 export default async function HomePage() {
   const student = await getCurrentStudent();
   const cycle = await getActiveCycle();
-  const [projects, recentWinners] = await Promise.all([
+  const [projects, recentWinners, pendingProjects] = await Promise.all([
     getRankedProjectsForCycle(cycle.id, student?.id ?? null),
     getRecentWinners(3),
+    student?.isAdmin ? getPendingProjects() : Promise.resolve([]),
   ]);
 
   const votingOpen =
@@ -81,6 +88,14 @@ export default async function HomePage() {
 
   return (
     <div>
+      {student?.isAdmin && (
+        <AdminLandingPanel
+          adminName={student.fullName}
+          pendingProjects={pendingProjects}
+          liveProjects={projects}
+        />
+      )}
+
       {/* 1. Hero */}
       <section id="top" className="hero-grid border-b border-border">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
@@ -142,7 +157,10 @@ export default async function HomePage() {
 };`}</code>
                 </pre>
                 <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-4 py-2.5 font-mono text-[11px] text-zinc-400">
-                  <span>ASENS · Akure, Nigeria</span>
+                  <HiddenAdminTrigger
+                    label="ASENS · Akure, Nigeria"
+                    isAdmin={Boolean(student?.isAdmin)}
+                  />
                   <Link
                     href="/launchpad"
                     className="inline-flex items-center gap-1 text-zinc-200 hover:underline"
