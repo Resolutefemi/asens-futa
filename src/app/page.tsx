@@ -357,7 +357,7 @@ export default async function HomePage() {
               Executive council
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-              Current EXCOs (2025/2026)
+              Current EXCOs (2026/2027)
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
               Ten executives elected by Software Engineering students at FUTA.
