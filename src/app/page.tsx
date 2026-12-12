@@ -14,11 +14,12 @@ import {
   UsersThree,
 } from "@phosphor-icons/react/ssr";
 import { getActiveCycle, cycleLabel } from "@/lib/cycles";
-import { getRankedProjectsForCycle } from "@/lib/queries";
+import { getRankedProjectsForCycle, getRecentWinners } from "@/lib/queries";
 import { getCurrentStudent } from "@/lib/auth";
 import { EXCO_MEMBERS } from "@/lib/excos";
 import { Countdown } from "@/components/countdown";
 import { ProjectCard } from "@/components/project-card";
+import { RecentWinners } from "@/components/recent-winners";
 import { LandingDisciplines } from "@/components/landing-disciplines";
 import { VerifyModalTrigger } from "@/components/verify-modal";
 
@@ -69,7 +70,10 @@ const CHANNELS = [
 export default async function HomePage() {
   const student = await getCurrentStudent();
   const cycle = await getActiveCycle();
-  const projects = await getRankedProjectsForCycle(cycle.id, student?.id ?? null);
+  const [projects, recentWinners] = await Promise.all([
+    getRankedProjectsForCycle(cycle.id, student?.id ?? null),
+    getRecentWinners(3),
+  ]);
 
   const votingOpen =
     cycle.status === "ACTIVE" && new Date(cycle.endDate).getTime() > Date.now();
@@ -223,6 +227,8 @@ export default async function HomePage() {
               </Link>
             </div>
           )}
+
+          <RecentWinners winners={recentWinners} />
         </div>
       </section>
 

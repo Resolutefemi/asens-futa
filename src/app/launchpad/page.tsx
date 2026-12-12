@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CaretRight, Rocket, SealCheck, Trophy } from "@phosphor-icons/react/ssr";
 import { getActiveCycle, cycleLabel } from "@/lib/cycles";
-import { getMonthlyLeaderboardProjects, getRankedProjectsForCycle } from "@/lib/queries";
+import {
+  getMonthlyLeaderboardProjects,
+  getRankedProjectsForCycle,
+  getRecentWinners,
+} from "@/lib/queries";
 import { getCurrentStudent } from "@/lib/auth";
 import { Hero } from "@/components/hero";
 import { HomeLeaderboard } from "@/components/home-leaderboard";
+import { RecentWinners } from "@/components/recent-winners";
 
 export const metadata: Metadata = {
   title: "Launchpad · Builder of the Week",
@@ -18,9 +23,10 @@ export const dynamic = "force-dynamic";
 export default async function LaunchpadPage() {
   const student = await getCurrentStudent();
   const cycle = await getActiveCycle();
-  const [projects, monthlyProjects] = await Promise.all([
+  const [projects, monthlyProjects, recentWinners] = await Promise.all([
     getRankedProjectsForCycle(cycle.id, student?.id ?? null),
     getMonthlyLeaderboardProjects(cycle.month, cycle.year, student?.id ?? null),
+    getRecentWinners(3),
   ]);
 
   const votingOpen =
@@ -44,6 +50,8 @@ export default async function LaunchpadPage() {
           votingOpen={votingOpen}
           viewerId={student?.id ?? null}
         />
+
+        <RecentWinners winners={recentWinners} />
 
         {!student ? (
           <div className="glass mt-16 rounded-3xl p-6 sm:p-8">
