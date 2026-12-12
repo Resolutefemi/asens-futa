@@ -4,6 +4,9 @@ import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle } from "@/lib/cycles";
 import { isValidMediaRef } from "@/lib/media";
 import { isValidHttpUrl, slugify, randomSuffix } from "@/lib/utils";
+import { DISCIPLINE_TRACKS } from "@/lib/excos";
+
+const VALID_TRACKS = new Set(DISCIPLINE_TRACKS.map((t) => t.code));
 
 export const runtime = "nodejs";
 
@@ -85,6 +88,8 @@ export async function POST(req: NextRequest) {
   const techStack = Array.isArray(body.techStack)
     ? body.techStack.filter((t): t is string => typeof t === "string").map((t) => t.trim()).filter(Boolean).slice(0, 8)
     : [];
+  const rawTrack = typeof body.track === "string" ? body.track.trim().toUpperCase() : "";
+  const track = rawTrack && VALID_TRACKS.has(rawTrack) ? rawTrack : null;
 
   if (title.length < 3 || title.length > 80) {
     return NextResponse.json({ error: "Title must be 3-80 characters." }, { status: 400 });
@@ -128,6 +133,7 @@ export async function POST(req: NextRequest) {
       title,
       tagline,
       description,
+      track,
       techStack,
       demoUrl: demoUrl || null,
       repoUrl: repoUrl || null,

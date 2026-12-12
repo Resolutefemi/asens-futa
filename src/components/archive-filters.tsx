@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Funnel as Funnel, X } from "@phosphor-icons/react/ssr";
+import { DISCIPLINE_TRACKS } from "@/lib/excos";
 import { cn } from "@/lib/utils";
 
 const MONTHS = [
@@ -32,7 +33,7 @@ export function ArchiveFilters({
     router.push(`/archive${next.toString() ? `?${next.toString()}` : ""}`);
   }
 
-  const activeCount = ["month", "year", "week", "winners", "tech"].filter((k) =>
+  const activeCount = ["month", "year", "week", "winners", "tech", "track"].filter((k) =>
     params.get(k)
   ).length;
 
@@ -65,6 +66,12 @@ export function ArchiveFilters({
           onChange={(v) => update("week", v)}
           placeholder="Week"
           options={weeks.map((w) => ({ value: String(w), label: `Week ${w}` }))}
+        />
+        <PillSelect
+          value={params.get("track") ?? ""}
+          onChange={(v) => update("track", v)}
+          placeholder="Track"
+          options={DISCIPLINE_TRACKS.map((t) => ({ value: t.code, label: t.name }))}
         />
         <PillSelect
           value={params.get("tech") ?? ""}

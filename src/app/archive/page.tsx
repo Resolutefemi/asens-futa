@@ -40,6 +40,7 @@ export default async function ArchivePage({
     week: num(sp.week),
     winnersOnly: (Array.isArray(sp.winners) ? sp.winners[0] : sp.winners) === "1",
     tech: str(sp.tech),
+    track: str(sp.track),
   };
 
   const [{ projects, cycles }, monthly, facets] = await Promise.all([
@@ -49,7 +50,7 @@ export default async function ArchivePage({
   ]);
 
   const hasFilters =
-    filters.month || filters.year || filters.week || filters.winnersOnly || filters.tech;
+    filters.month || filters.year || filters.week || filters.winnersOnly || filters.tech || filters.track;
 
   // Group projects by cycle for clean browsing
   const groups = cycles

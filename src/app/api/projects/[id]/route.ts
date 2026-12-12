@@ -3,6 +3,9 @@ import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
 import { isValidMediaRef } from "@/lib/media";
 import { isValidHttpUrl } from "@/lib/utils";
+import { DISCIPLINE_TRACKS } from "@/lib/excos";
+
+const VALID_TRACKS = new Set(DISCIPLINE_TRACKS.map((t) => t.code));
 
 export const runtime = "nodejs";
 
@@ -75,6 +78,12 @@ export async function PATCH(
             .slice(0, 8)
         : []
       : project.techStack;
+  const track =
+    body.track !== undefined
+      ? typeof body.track === "string" && VALID_TRACKS.has(body.track.trim().toUpperCase())
+        ? body.track.trim().toUpperCase()
+        : null
+      : project.track;
 
   if (title.length < 3 || title.length > 80) {
     return NextResponse.json({ error: "Title must be 3-80 characters." }, { status: 400 });
@@ -111,6 +120,7 @@ export async function PATCH(
       title,
       tagline,
       description,
+      track,
       techStack,
       demoUrl: demoUrl || null,
       repoUrl: repoUrl || null,

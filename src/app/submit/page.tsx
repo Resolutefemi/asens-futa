@@ -86,6 +86,7 @@ export default async function SubmitPage({
                 title: editingProject.title,
                 tagline: editingProject.tagline,
                 description: editingProject.description,
+                track: editingProject.track,
                 demoUrl: editingProject.demoUrl,
                 repoUrl: editingProject.repoUrl,
                 techStack: editingProject.techStack,

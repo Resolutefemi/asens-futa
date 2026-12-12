@@ -7,6 +7,7 @@ export type RankedProject = {
   title: string;
   tagline: string;
   description: string;
+  track: string | null;
   techStack: string[];
   demoUrl: string | null;
   repoUrl: string | null;
@@ -118,6 +119,7 @@ export type ArchiveFilters = {
   week?: number;
   winnersOnly?: boolean;
   tech?: string;
+  track?: string;
 };
 
 /** Archived weeks with optional filters; sorted most recent first. */
@@ -157,7 +159,72 @@ export async function getArchivedProjects(
       p.techStack.some((s) => s.toLowerCase().includes(t))
     );
   }
+  if (filters.track) {
+    const tr = filters.track.toUpperCase();
+    projects = projects.filter((p) => p.track === tr);
+  }
   return { projects, cycles };
+}
+
+export type RecentWinnerEntry = {
+  id: string;
+  awardedAt: Date;
+  cycle: {
+    id: string;
+    weekNumber: number;
+    month: number;
+    year: number;
+    startDate: Date;
+  };
+  project: {
+    id: string;
+    slug: string;
+    title: string;
+    tagline: string;
+    track: string | null;
+    thumbnailMediaId: string | null;
+  };
+  student: {
+    id: string;
+    fullName: string;
+    matricNumber: string;
+    level: string | null;
+    avatarMediaId: string | null;
+  };
+};
+
+/** Most recent crowned weekly winners for spotlight strips. */
+export async function getRecentWinners(limit = 3): Promise<RecentWinnerEntry[]> {
+  return await db.winnerBadge.findMany({
+    take: limit,
+    orderBy: { awardedAt: "desc" },
+    select: {
+      id: true,
+      awardedAt: true,
+      cycle: {
+        select: { id: true, weekNumber: true, month: true, year: true, startDate: true },
+      },
+      project: {
+        select: {
+          id: true,
+          slug: true,
+          title: true,
+          tagline: true,
+          track: true,
+          thumbnailMediaId: true,
+        },
+      },
+      student: {
+        select: {
+          id: true,
+          fullName: true,
+          matricNumber: true,
+          level: true,
+          avatarMediaId: true,
+        },
+      },
+    },
+  });
 }
 
 /** Top builder of each month, based on that month's highest-voted project. */

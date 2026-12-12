@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Rocket } from "@phosphor-icons/react/ssr";
 import type { RankedProject } from "@/lib/queries";
+import { DISCIPLINE_TRACKS } from "@/lib/excos";
 import { Podium } from "./podium";
 import { LaunchFeed } from "./launch-feed";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,11 @@ export function HomeLeaderboard({
   viewerId: string | null;
 }) {
   const [board, setBoard] = useState<"weekly" | "monthly">("weekly");
-  const projects = board === "weekly" ? weeklyProjects : monthlyProjects;
+  const [selectedTrack, setSelectedTrack] = useState<string>("");
+  const baseProjects = board === "weekly" ? weeklyProjects : monthlyProjects;
+  const projects = selectedTrack
+    ? baseProjects.filter((p) => p.track === selectedTrack)
+    : baseProjects;
   const top3 = projects.slice(0, 3);
   const title = board === "weekly" ? "Weekly Leaderboard" : "Monthly Leaderboard";
 
@@ -79,8 +84,39 @@ export function HomeLeaderboard({
         viewerId={viewerId}
       />
 
+      {/* Track filter pills */}
+      <div className="mt-10 flex flex-wrap items-center gap-1.5" aria-label="Filter by track">
+        <button
+          type="button"
+          onClick={() => setSelectedTrack("")}
+          className={cn(
+            "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+            selectedTrack === ""
+              ? "border-foreground bg-foreground text-background"
+              : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+          )}
+        >
+          All tracks
+        </button>
+        {DISCIPLINE_TRACKS.map((t) => (
+          <button
+            key={t.code}
+            type="button"
+            onClick={() => setSelectedTrack(selectedTrack === t.code ? "" : t.code)}
+            className={cn(
+              "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+              selectedTrack === t.code
+                ? "border-foreground bg-foreground text-background"
+                : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+            )}
+          >
+            {t.name}
+          </button>
+        ))}
+      </div>
+
       {/* Ranked feed */}
-      <div className="mt-14">
+      <div className="mt-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="font-display text-lg font-bold tracking-tight sm:text-xl">
             {board === "weekly" ? "This Week's Launches" : "This Month's Launches"}

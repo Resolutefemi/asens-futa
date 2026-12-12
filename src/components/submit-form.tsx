@@ -21,6 +21,7 @@ import {
 import { cn } from "@/lib/utils";
 import { uploadImage } from "@/lib/client-image";
 import { mediaUrl } from "@/lib/media-url";
+import { DISCIPLINE_TRACKS } from "@/lib/excos";
 import { ProjectCard } from "./project-card";
 
 type Shot = { id: string; url: string };
@@ -54,6 +55,7 @@ export type InitialProjectData = {
   title: string;
   tagline: string;
   description: string;
+  track?: string | null;
   demoUrl: string | null;
   repoUrl: string | null;
   techStack: string[];
@@ -79,6 +81,7 @@ export function SubmitForm({
   const [descTab, setDescTab] = useState<"write" | "preview">("write");
   const [demoUrl, setDemoUrl] = useState(initialProject?.demoUrl ?? "");
   const [repoUrl, setRepoUrl] = useState(initialProject?.repoUrl ?? "");
+  const [track, setTrack] = useState<string>(initialProject?.track ?? "");
   const [tags, setTags] = useState<string[]>(initialProject?.techStack ?? []);
   const [tagInput, setTagInput] = useState("");
   const [thumbnail, setThumbnail] = useState<Shot | null>(
@@ -230,6 +233,7 @@ export function SubmitForm({
           title: title.trim(),
           tagline: tagline.trim(),
           description: description.trim(),
+          track: track || undefined,
           demoUrl: demoUrl.trim() || undefined,
           repoUrl: repoUrl.trim() || undefined,
           techStack: tags,
@@ -394,6 +398,33 @@ export function SubmitForm({
             <span className="mt-1 block text-right font-mono text-[11px] text-subtle">
               {description.length}/4000
             </span>
+          </div>
+
+          {/* Track */}
+          <div className="mt-4">
+            <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
+              Track (optional)
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {DISCIPLINE_TRACKS.map((t) => {
+                const selected = track === t.code;
+                return (
+                  <button
+                    key={t.code}
+                    type="button"
+                    onClick={() => setTrack(selected ? "" : t.code)}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      selected
+                        ? "border-foreground bg-foreground text-background"
+                        : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
+                    )}
+                  >
+                    {t.name}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Tech Stack */}
@@ -596,6 +627,7 @@ export function SubmitForm({
                 title: title.trim() || "Your Project Title",
                 tagline: tagline.trim() || "Your one-line tagline will appear here.",
                 description: description.trim(),
+                track: track || null,
                 techStack: tags,
                 demoUrl: demoUrl.trim() || null,
                 repoUrl: repoUrl.trim() || null,

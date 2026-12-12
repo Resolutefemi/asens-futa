@@ -65,6 +65,7 @@ model Project {
   title            String
   tagline          String
   description      String
+  track            String?
   techStack        String[] @default([])
   demoUrl          String?
   repoUrl          String?
