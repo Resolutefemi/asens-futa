@@ -13,15 +13,14 @@ export function LandingDisciplines() {
     <section id="disciplines" className="scroll-mt-20 border-b border-border py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-            Six paths
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            Tracks
           </p>
           <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-            One department, many paths
+            What students build here
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Wherever you are headed within software engineering, you belong here.
-            These are the paths ASENS members build along at FUTA.
+            Core technical areas Software Engineering students explore and ship projects in at FUTA.
           </p>
         </div>
 

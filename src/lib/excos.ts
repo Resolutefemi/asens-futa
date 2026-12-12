@@ -150,12 +150,27 @@ export const DISCIPLINE_TRACKS: DisciplineTrack[] = [
     code: "AI",
     name: "AI & Machine Learning",
     description:
-      "Training models, evaluating embeddings, and integrating intelligent workflows responsibly into practical student-built software.",
+      "Training models, evaluating embeddings, and integrating intelligent workflows responsibly into practical student built software.",
     snippetTitle: "intake.ipynb",
     snippet: [
       "In [4]: model.fit(X_train, y_train)",
       "        plot(history.accuracy)",
       "val_accuracy: 0.94  ·  epoch 9 / 9",
+    ],
+  },
+  {
+    code: "GAM",
+    name: "Game Development",
+    description:
+      "Building interactive 2D and 3D games, physics systems, gameplay mechanics, and shaders with engines like Unity, Godot, and Unreal.",
+    snippetTitle: "player.gd",
+    snippet: [
+      "extends CharacterBody2D",
+      "const SPEED = 260.0",
+      "func _physics_process(delta):",
+      "    var dir = Input.get_axis(\"left\", \"right\")",
+      "    velocity.x = dir * SPEED",
+      "    move_and_slide()",
     ],
   },
 ];

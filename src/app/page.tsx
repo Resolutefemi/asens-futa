@@ -57,24 +57,12 @@ const CHANNELS = [
     detail: "Course & general group chats",
   },
   {
-    name: "Discord",
-    detail: "Study rooms, build channels & voice",
-  },
-  {
-    name: "Telegram",
-    detail: "Announcements & resource drops",
-  },
-  {
     name: "X (Twitter)",
     detail: "@asensfuta",
   },
   {
     name: "Instagram",
     detail: "@asensfuta",
-  },
-  {
-    name: "LinkedIn",
-    detail: "ASENS FUTA Chapter",
   },
 ];
 
@@ -94,13 +82,12 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-20 lg:grid-cols-12 lg:items-center">
           <div className="min-w-0 lg:col-span-7">
             <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-              The home of software engineering at FUTA.
+              Software Engineering at FUTA.
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              We are the students who design the systems, ship the apps and build
-              the future of software, one department, one community. ASENS exists
-              so that nobody here has to build alone.
+              The official student association for Software Engineering
+              undergraduates at the Federal University of Technology, Akure.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -145,7 +132,7 @@ export default async function HomePage() {
                   <code>{`const chapter = {
   name: "ASENS",
   campus: "Akure, Ondo",
-  tracks: 6,
+  tracks: 7,
   builds: ["people", "products"],
   thisWeek: ${projects.length} ${projects.length === 1 ? '"project"' : '"projects"'}
 };`}</code>
@@ -171,11 +158,11 @@ export default async function HomePage() {
           <div className="glass flex flex-col justify-between gap-6 rounded-3xl p-5 sm:p-8 lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                Ship your build. Claim the week.
+                Builder of the Week
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Every week, FUTA Software Engineering students launch real projects,
-                earn peer upvotes, and climb the departmental podium.
+                Weekly showcase for student projects at FUTA. Submit what you
+                built and vote for your peers.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 <Link
@@ -244,16 +231,16 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-3xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              About the chapter
+              About
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-              A community for everyone who builds with code
+              About ASENS
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              ASENS is the Association of Software Engineering Students, Federal
-              University of Technology, Akure. It is the recognised voice of Software
-              Engineering undergraduates on campus, and the engine behind our
-              academic, technical and social life.
+              ASENS is the Association of Software Engineering Students at the
+              Federal University of Technology, Akure. It represents Software
+              Engineering undergraduates on campus and coordinates academic,
+              technical, and social activities across levels.
             </p>
           </div>
 
@@ -298,14 +285,14 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                Initiatives &amp; events
+                Events &amp; Programs
               </p>
               <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-                What we actually run, every session
+                What happens each semester
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Programmes designed around one question: what would have helped
-                us most in our first year?
+                Departmental tutorials, mentorship sessions, workshops, and our
+                annual hackathon.
               </p>
             </div>
             <Link
@@ -370,12 +357,10 @@ export default async function HomePage() {
               Executive council
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-              The people serving this session
+              Current EXCOs (2025/2026)
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Ten executives elected by Software Engineering students, for
-              Software Engineering students. Find them around campus. They would
-              rather hear from you than not.
+              Ten executives elected by Software Engineering students at FUTA.
             </p>
           </div>
 
@@ -415,15 +400,14 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              Join the community
+              Community
             </p>
             <h2 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
-              Pick a channel and say hello
+              Stay connected
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Announcements, past questions, internship leads, project partners
-              and a lot of late night debugging. Every channel is free and open
-              to all Software Engineering students at FUTA.
+              Announcements, course updates, internship leads, and project
+              discussions for Software Engineering students at FUTA.
             </p>
           </div>
 
