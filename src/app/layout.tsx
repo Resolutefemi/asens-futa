@@ -26,12 +26,35 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://asens-futa.vercel.app"
+  ),
   title: {
     default: "ASENS FUTA · Builder of the Week",
     template: "%s · ASENS FUTA",
   },
   description:
     "The official launchpad and showcase of ASENS, FUTA Chapter. Ship your build, claim the week.",
+  openGraph: {
+    title: "ASENS FUTA · Builder of the Week",
+    description:
+      "The official launchpad and showcase of ASENS, FUTA Chapter. Ship your build, claim the week.",
+    images: [
+      {
+        url: "/logo-512.png",
+        width: 512,
+        height: 512,
+        alt: "ASENS FUTA logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "ASENS FUTA · Builder of the Week",
+    description:
+      "The official launchpad and showcase of ASENS, FUTA Chapter. Ship your build, claim the week.",
+    images: ["/logo-512.png"],
+  },
 };
 
 const themeScript = `(function(){try{var t=localStorage.getItem('asens-theme')||'dark';var d=t!=='light';document.documentElement.classList.toggle('dark',d);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');}})();`;
