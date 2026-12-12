@@ -70,7 +70,7 @@ export function BuilderProjectControls({
         setError(data.error ?? "Could not withdraw launch.");
         return;
       }
-      router.push("/");
+      router.push("/launchpad");
       router.refresh();
     } catch {
       setError("Network error. Please try again.");

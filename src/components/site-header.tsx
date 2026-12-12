@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, Plus, Rocket, Users } from "@phosphor-icons/react/ssr";
+import { Archive, House, Plus, Rocket, Users, UsersThree } from "@phosphor-icons/react/ssr";
 import { LogoLockup } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
@@ -18,9 +18,11 @@ type ViewerProp = {
 } | null;
 
 const NAV_ITEMS = [
-  { href: "/", label: "Launchpad", icon: Rocket },
+  { href: "/", label: "Chapter", icon: House },
+  { href: "/launchpad", label: "Launchpad", icon: Rocket },
   { href: "/builders", label: "Builders", icon: Users },
   { href: "/archive", label: "Archive", icon: Archive },
+  { href: "/#excos", label: "Excos", icon: UsersThree },
 ];
 
 export function SiteHeader({ viewer }: { viewer: ViewerProp }) {

@@ -116,7 +116,7 @@ export function VerifyClient({
         setCompleteError(data.error ?? "Could not complete sign-in.");
         return;
       }
-      router.push("/");
+      router.push("/launchpad");
       router.refresh();
     } catch {
       setCompleteError("Network error. Please try again.");

@@ -20,16 +20,32 @@ export function SiteFooter() {
             className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-muted-foreground"
             aria-label="Footer"
           >
-            <Link href="/" className="transition-colors hover:text-foreground">Launchpad</Link>
+            <Link href="/launchpad" className="transition-colors hover:text-foreground">Launchpad</Link>
             <Link href="/builders" className="transition-colors hover:text-foreground">Builders</Link>
             <Link href="/archive" className="transition-colors hover:text-foreground">Archive</Link>
             <Link href="/submit" className="transition-colors hover:text-foreground">Submit a build</Link>
             <Link href="/verify" className="transition-colors hover:text-foreground">Verify student ID</Link>
+            <Link href="/#about" className="transition-colors hover:text-foreground">About</Link>
+            <Link href="/#disciplines" className="transition-colors hover:text-foreground">Disciplines</Link>
+            <Link href="/#events" className="transition-colors hover:text-foreground">Events</Link>
+            <Link href="/#excos" className="transition-colors hover:text-foreground">Excos</Link>
+            <Link href="/#community" className="transition-colors hover:text-foreground">Community</Link>
           </nav>
 
-          <p className="font-mono text-[11px] tracking-wide text-subtle">
-            Built by the department, for the department.
-          </p>
+          <div className="space-y-1 text-xs text-subtle">
+            <p className="font-mono text-[11px] tracking-wide">
+              Federal University of Technology, Akure · PMB 704
+            </p>
+            <p>
+              <a href="mailto:asensfuta@gmail.com" className="transition-colors hover:text-foreground">
+                asensfuta@gmail.com
+              </a>
+              {" · "}
+              <a href="https://futa.edu.ng/" target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">
+                futa.edu.ng
+              </a>
+            </p>
+          </div>
         </div>
 
         <p

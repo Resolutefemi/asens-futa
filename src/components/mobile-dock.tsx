@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Archive, House, Plus, User, Users } from "@phosphor-icons/react/ssr";
+import { House, Plus, Rocket, User, Users } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/utils";
 
 type ViewerProp = {
@@ -21,9 +21,9 @@ export function MobileDock({ viewer }: { viewer: ViewerProp }) {
 
   const items = [
     { href: "/", label: "Home", icon: House },
-    { href: "/builders", label: "Builders", icon: Users },
+    { href: "/launchpad", label: "Launchpad", icon: Rocket },
     { href: "/submit", label: "Submit", icon: Plus, accent: true },
-    { href: "/archive", label: "Archive", icon: Archive },
+    { href: "/builders", label: "Builders", icon: Users },
     { href: profileHref, label: viewer ? "Profile" : "Verify", icon: User },
   ];
 
