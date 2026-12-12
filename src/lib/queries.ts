@@ -74,7 +74,7 @@ export async function getRankedProjectsForCycle(
   viewerId: string | null
 ): Promise<RankedProject[]> {
   const raw = await db.project.findMany({
-    where: { cycleId, disqualified: false },
+    where: { cycleId, approved: true, disqualified: false },
     include: { ...projectInclude, votes: { select: { studentId: true } } },
   });
   return decorateProjects(raw, viewerId);
@@ -88,6 +88,7 @@ export async function getMonthlyLeaderboardProjects(
 ): Promise<RankedProject[]> {
   const raw = await db.project.findMany({
     where: {
+      approved: true,
       disqualified: false,
       cycle: { month, year },
     },
@@ -145,7 +146,7 @@ export async function getArchivedProjects(
   const winnerIds = new Set(badges.map((b) => b.projectId));
 
   const raw = await db.project.findMany({
-    where: { cycleId: { in: cycles.map((c) => c.id) }, disqualified: false },
+    where: { cycleId: { in: cycles.map((c) => c.id) }, approved: true, disqualified: false },
     include: { ...projectInclude, votes: { select: { studentId: true } } },
   });
 
@@ -192,6 +193,15 @@ export type RecentWinnerEntry = {
     avatarMediaId: string | null;
   };
 };
+
+export async function getPendingProjects(): Promise<RankedProject[]> {
+  const raw = await db.project.findMany({
+    where: { approved: false, disqualified: false },
+    orderBy: { createdAt: "desc" },
+    include: { ...projectInclude, votes: { select: { studentId: true } } },
+  });
+  return decorateProjects(raw, null);
+}
 
 /** Most recent crowned weekly winners for spotlight strips. */
 export async function getRecentWinners(limit = 3): Promise<RecentWinnerEntry[]> {
@@ -245,7 +255,7 @@ export async function getMonthlyTopBuilders(): Promise<
   if (cycles.length === 0) return [];
 
   const raw = await db.project.findMany({
-    where: { cycleId: { in: cycles.map((c) => c.id) }, disqualified: false },
+    where: { cycleId: { in: cycles.map((c) => c.id) }, approved: true, disqualified: false },
     include: { ...projectInclude, votes: { select: { studentId: true } } },
   });
   const decorated = decorateProjects(raw, null);

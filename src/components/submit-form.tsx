@@ -100,6 +100,7 @@ export function SubmitForm({
   );
 
   const [busy, setBusy] = useState(false);
+  const [submittedSlug, setSubmittedSlug] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [fetchingRepo, setFetchingRepo] = useState(false);
   const [repoNotice, setRepoNotice] = useState("");
@@ -246,6 +247,11 @@ export function SubmitForm({
         setError(data.error ?? "Could not submit the project.");
         return;
       }
+      if (!isEdit && data.approved === false) {
+        setSubmittedSlug(data.slug);
+        router.refresh();
+        return;
+      }
       router.push(`/project/${data.slug}`);
       router.refresh();
     } catch {
@@ -259,6 +265,37 @@ export function SubmitForm({
   const taglineOk = tagline.trim().length >= 5;
   const descOk = description.trim().length >= 30;
   const ready = titleOk && taglineOk && descOk;
+
+  if (submittedSlug) {
+    return (
+      <div className="glass mx-auto max-w-xl rounded-3xl p-8 text-center">
+        <CheckCircle className="mx-auto h-10 w-10 text-emerald-500" weight="fill" />
+        <h2 className="font-display mt-4 text-2xl font-bold tracking-tight">
+          Project submitted for verification
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Your build has been received and will soon be verified. As soon as the
+          admin approves it, it will appear live on the Launchpad.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => router.push(`/project/${submittedSlug}`)}
+            className="liquid-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+          >
+            Preview submission
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push("/launchpad")}
+            className="glass-btn inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium"
+          >
+            Back to Launchpad
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1.25fr_0.9fr] lg:items-start">

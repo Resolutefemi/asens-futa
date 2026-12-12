@@ -71,6 +71,7 @@ model Project {
   repoUrl          String?
   thumbnailMediaId String?
   screenshotIds    String[] @default([])
+  approved         Boolean  @default(true)
   disqualified     Boolean  @default(false)
   builderId        String
   cycleId          String

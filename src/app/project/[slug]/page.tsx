@@ -86,9 +86,13 @@ export default async function ProjectPage({
   });
 
   if (!project || project.disqualified) notFound();
+  const canViewUnapproved =
+    Boolean(student?.isAdmin) || (student !== null && project.builderId === student.id);
+  if (!project.approved && !canViewUnapproved) notFound();
 
   const active = await getActiveCycle();
   const votingOpen =
+    project.approved &&
     project.cycleId === active.id &&
     project.cycle.status === "ACTIVE" &&
     new Date(project.cycle.endDate).getTime() > Date.now();
@@ -129,6 +133,16 @@ export default async function ProjectPage({
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
             {project.tagline}
           </p>
+
+          {!project.approved && (
+            <div className="glass mb-6 rounded-2xl border-amber-500/40 bg-amber-500/10 p-4 text-sm">
+              <p className="font-semibold text-amber-400">Pending admin verification</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                Your project has been submitted and will soon be verified. It will
+                appear on the Launchpad as soon as the admin approves it.
+              </p>
+            </div>
+          )}
 
           <ProjectGallery images={gallery} title={project.title} />
 

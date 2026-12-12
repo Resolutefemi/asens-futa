@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   }
 
   const rows = await db.project.findMany({
-    where: { cycleId: cycle.id, disqualified: false },
+    where: { cycleId: cycle.id, approved: true, disqualified: false },
     orderBy: [{ votes: { _count: "desc" } }, { createdAt: "asc" }],
     include: {
       builder: {
@@ -139,10 +139,16 @@ export async function POST(req: NextRequest) {
       repoUrl: repoUrl || null,
       thumbnailMediaId: thumbnailMediaId || null,
       screenshotIds,
+      approved: student.isAdmin ? true : false,
       builderId: student.id,
       cycleId: cycle.id,
     },
   });
 
-  return NextResponse.json({ ok: true, slug: project.slug, id: project.id });
+  return NextResponse.json({
+    ok: true,
+    slug: project.slug,
+    id: project.id,
+    approved: project.approved,
+  });
 }
