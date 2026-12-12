@@ -70,14 +70,14 @@ export function VerifyModalTrigger({
 
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               This launchpad is exclusive to the Department of Software
-              Engineering, FUTA. Snap or upload your student ID card to read
-              your name and matric number automatically. No passwords, ever.
+              Engineering, FUTA. Snap or upload your student ID card to verify
+              your identity and create a password for your account.
             </p>
             <div className="glass mt-3 flex items-start gap-2 rounded-2xl p-3">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Your card photo is processed and immediately discarded. Only
-                your verified name and matric number are kept.
+                your verified name, matric number, and password hash are kept.
               </p>
             </div>
 
@@ -106,7 +106,15 @@ export function VerifyModalTrigger({
               </Link>
             </div>
 
-            <p className="mt-4 text-center font-mono text-[11px] text-subtle">
+            <Link
+              href="/verify?mode=login"
+              onClick={() => setOpen(false)}
+              className="liquid-btn mt-4 flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium"
+            >
+              Already verified? Log in with password
+            </Link>
+
+            <p className="mt-3 text-center font-mono text-[11px] text-subtle">
               <IdentificationCard className="mr-1 inline h-3.5 w-3.5" />
               Matric must match SEN/XX/XXXX
             </p>

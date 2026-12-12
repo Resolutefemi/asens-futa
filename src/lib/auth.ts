@@ -1,10 +1,26 @@
+import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { db } from "./db";
 
 export const SESSION_COOKIE = "asens_session";
-const SESSION_DAYS = 30;
+const SESSION_DAYS = 90;
+
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  const derived = scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${derived}`;
+}
+
+export function verifyPassword(password: string, stored: string): boolean {
+  const [salt, keyHex] = stored.split(":");
+  if (!salt || !keyHex) return false;
+  const keyBuf = Buffer.from(keyHex, "hex");
+  const derived = scryptSync(password, salt, 64);
+  if (keyBuf.length !== derived.length) return false;
+  return timingSafeEqual(keyBuf, derived);
+}
 
 function secretKey(): Uint8Array {
   const secret =

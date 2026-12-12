@@ -38,10 +38,14 @@ export function VerifyClient({
 }) {
   const router = useRouter();
   const params = useSearchParams();
-  const initialMode = params.get("mode") === "upload" ? "upload" : "camera";
+  const initialParam = params.get("mode");
+  const initialMode = initialParam === "upload" ? "upload" : "camera";
 
   const cameraRef = useRef<HTMLInputElement>(null);
   const uploadRef = useRef<HTMLInputElement>(null);
+  const [authTab, setAuthTab] = useState<"verify" | "login">(
+    initialParam === "login" ? "login" : "verify"
+  );
   const [mode, setMode] = useState<"camera" | "upload">(initialMode);
   const [verifyType, setVerifyType] = useState<"standard" | "custom">("standard");
   const [file, setFile] = useState<File | null>(null);
@@ -50,15 +54,27 @@ export function VerifyClient({
   const [result, setResult] = useState<VerifyResponse | null>(null);
   const [edited, setEdited] = useState<Extracted | null>(null);
   const [matricError, setMatricError] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [completing, setCompleting] = useState(false);
   const [completeError, setCompleteError] = useState("");
 
+  // Password login state
+  const [loginMatric, setLoginMatric] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [loginError, setLoginError] = useState("");
+
   useEffect(() => {
-    if (params.get("mode") === "upload") {
+    const m = params.get("mode");
+    if (m === "login") {
+      setAuthTab("login");
+    } else if (m === "upload") {
+      setAuthTab("verify");
       setMode("upload");
       setTimeout(() => uploadRef.current?.click(), 300);
     }
-  }, []);
+  }, [params]);
 
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0];
@@ -103,13 +119,21 @@ export function VerifyClient({
       );
       return;
     }
+    if (password.length < 6) {
+      setCompleteError("Create a password of at least 6 characters.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      setCompleteError("Passwords do not match.");
+      return;
+    }
     setCompleting(true);
     setCompleteError("");
     try {
       const res = await fetch("/api/auth/complete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ grant: result.grant }),
+        body: JSON.stringify({ grant: result.grant, password }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -122,6 +146,37 @@ export function VerifyClient({
       setCompleteError("Network error. Please try again.");
     } finally {
       setCompleting(false);
+    }
+  }
+
+  async function loginWithPassword(e: React.FormEvent) {
+    e.preventDefault();
+    setLoginError("");
+    if (!loginMatric.trim() || !loginPassword) {
+      setLoginError("Enter your matric number and password.");
+      return;
+    }
+    setLoggingIn(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          matricNumber: loginMatric.trim().toUpperCase(),
+          password: loginPassword,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setLoginError(data.error ?? "Could not sign in.");
+        return;
+      }
+      router.push("/launchpad");
+      router.refresh();
+    } catch {
+      setLoginError("Network error. Please try again.");
+    } finally {
+      setLoggingIn(false);
     }
   }
 
@@ -179,14 +234,109 @@ export function VerifyClient({
       <div className="text-center">
         <LogoMark size={56} className="mx-auto" />
         <h1 className="font-display mt-4 text-2xl font-medium tracking-tight sm:text-3xl">
-          One-step ID verification
+          {authTab === "login" ? "Sign in to ASENS" : "Verify your student ID"}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-          No email, no passwords. Snap or upload your FUTA student ID card and
-          we will read your identity from it. Access is exclusive to
-          Software Engineering students.
+          {authTab === "login"
+            ? "Already verified your ID card? Sign in with your matriculation number and password."
+            : "Snap or upload your FUTA student ID card to verify your identity and set a password."}
         </p>
       </div>
+
+      {/* Auth mode switch: Verify ID vs Password Login */}
+      <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-full border border-border p-1">
+        <button
+          type="button"
+          onClick={() => setAuthTab("verify")}
+          className={cn(
+            "rounded-full px-3 py-2 text-xs font-medium transition-colors",
+            authTab === "verify"
+              ? "bg-foreground text-background"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+        >
+          Verify ID Card
+        </button>
+        <button
+          type="button"
+          onClick={() => setAuthTab("login")}
+          className={cn(
+            "rounded-full px-3 py-2 text-xs font-medium transition-colors",
+            authTab === "login"
+              ? "bg-foreground text-background"
+              : "text-muted-foreground hover:text-foreground"
+          )}
+        >
+          Log in with Password
+        </button>
+      </div>
+
+      {authTab === "login" ? (
+        <form onSubmit={loginWithPassword} className="glass mt-6 rounded-3xl p-6 rise">
+          <div className="space-y-4">
+            <label className="block">
+              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Matriculation or JAMB Reg No.
+              </span>
+              <input
+                type="text"
+                value={loginMatric}
+                onChange={(e) => setLoginMatric(e.target.value.toUpperCase())}
+                placeholder="SEN/25/7497"
+                className="frost-pill font-mono"
+                autoComplete="username"
+                required
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Password
+              </span>
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="frost-pill"
+                autoComplete="current-password"
+                required
+              />
+            </label>
+          </div>
+
+          {loginError && (
+            <p className="mt-3 text-xs font-medium text-red-500">{loginError}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loggingIn}
+            className="liquid-btn mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
+          >
+            {loggingIn ? (
+              <>
+                <CircleNotch className="h-4 w-4 animate-spin" /> Signing in...
+              </>
+            ) : (
+              <>
+                <Lock className="h-4 w-4" /> Sign in
+              </>
+            )}
+          </button>
+
+          <p className="mt-4 text-center text-xs text-muted-foreground">
+            First time here?{" "}
+            <button
+              type="button"
+              onClick={() => setAuthTab("verify")}
+              className="font-medium text-foreground underline underline-offset-4"
+            >
+              Verify your student ID first
+            </button>
+          </p>
+        </form>
+      ) : (
+        <>
 
       {/* Verification type toggle */}
       <div className="mt-6 grid grid-cols-2 gap-1.5 rounded-full border border-border p-1">
@@ -418,13 +568,50 @@ export function VerifyClient({
                 Department: {edited.department}
               </p>
             )}
+
+            <label className="block">
+              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Create a password (min 6 characters)
+              </span>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Choose a password for future sign ins"
+                className="frost-pill"
+                autoComplete="new-password"
+                minLength={6}
+                required
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">
+                Confirm password
+              </span>
+              <input
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re enter your password"
+                className="frost-pill"
+                autoComplete="new-password"
+                minLength={6}
+                required
+              />
+            </label>
           </div>
 
           <button
             type="button"
             onClick={complete}
-            disabled={completing || Boolean(matricError) || edited.fullName.trim().length < 3}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-all hover:opacity-85 active:scale-[0.99] disabled:opacity-60"
+            disabled={
+              completing ||
+              Boolean(matricError) ||
+              edited.fullName.trim().length < 3 ||
+              password.length < 6 ||
+              password !== confirmPassword
+            }
+            className="liquid-btn mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-60"
           >
             {completing ? (
               <>
@@ -432,11 +619,11 @@ export function VerifyClient({
               </>
             ) : result.returningStudent ? (
               <>
-                <Lock className="h-4 w-4" /> Welcome back, sign in
+                <Lock className="h-4 w-4" /> Save password &amp; sign in
               </>
             ) : (
               <>
-                <CheckCircle className="h-4 w-4" /> Enter the launchpad
+                <CheckCircle className="h-4 w-4" /> Create password &amp; enter
               </>
             )}
           </button>
@@ -444,6 +631,8 @@ export function VerifyClient({
             <p className="mt-2.5 text-xs font-medium text-red-500">{completeError}</p>
           )}
         </div>
+      )}
+        </>
       )}
     </div>
   );
