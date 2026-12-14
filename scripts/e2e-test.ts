@@ -84,16 +84,23 @@ async function main() {
   const seeded = (await db.project.count()) > 0;
 
   // ── Page smoke tests ─────────────────────────────────────
+  // `/` is the association landing page; the launchpad (hero + podium)
+  // lives at /launchpad since the home redesign.
   const home = await page("/");
   const homeHtml = home.html;
   report("GET / 200", home.status === 200, `status ${home.status}`);
-  report("hero headline", homeHtml.includes("Ship your build"));
-  report("podium present", homeHtml.includes("The Podium"));
+  report("home headline", homeHtml.includes("Association of Software Engineering Students"));
+
+  const launchpad = await page("/launchpad");
+  const launchpadHtml = launchpad.html;
+  report("GET /launchpad 200", launchpad.status === 200, `status ${launchpad.status}`);
+  report("hero headline", launchpadHtml.includes("Ship your build"));
+  report("podium present", launchpadHtml.includes("Top 3 podium"));
   report(
     "project cards rendered",
     seeded
-      ? !homeHtml.includes("No builds yet this week")
-      : homeHtml.includes("No builds yet this week"),
+      ? !launchpadHtml.includes("No builds yet this week")
+      : launchpadHtml.includes("No builds yet this week"),
     seeded ? "seeded feed" : "clean-db empty state"
   );
 
@@ -180,7 +187,9 @@ async function main() {
     const completeRes = await fetch(`${BASE}/api/auth/complete`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ grant: verifyData.grant }),
+      // First-time accounts must set a password (added in d187ea9);
+      // without one /api/auth/complete now rejects with 400.
+      body: JSON.stringify({ grant: verifyData.grant, password: "e2e-test-password" }),
     });
     const completeSet = completeRes.headers.getSetCookie?.() ?? [];
     cookieJar.push(...completeSet.map((c) => c.split(";")[0]));
@@ -207,7 +216,14 @@ async function main() {
     const activeCycle = await db.cycle.findFirst({ where: { status: "ACTIVE" } });
     const target = activeCycle
       ? await db.project.findFirst({
-          where: { cycleId: activeCycle.id, builder: { matricNumber: { not: "SEN/21/4102" } } },
+          // Only approved, non-disqualified launches are votable targets
+          // now that submissions require admin approval (82c77ce).
+          where: {
+            cycleId: activeCycle.id,
+            approved: true,
+            disqualified: false,
+            builder: { matricNumber: { not: "SEN/21/4102" } },
+          },
           orderBy: { createdAt: "asc" },
         })
       : null;
@@ -307,22 +323,34 @@ async function main() {
     const submitData = submitRes.json as { slug?: string; error?: string };
     report("project submitted", submitRes.status === 200 && typeof submitData.slug === "string", submitData.error ?? submitData.slug);
 
-    // duplicate submission should 409
+    // The one-launch-per-week limit was removed in dac2105 — a second
+    // submission in the same cycle is allowed now, not a 409.
     const dupRes = await api("/api/projects", {
       method: "POST",
       headers: { "Content-Type": "application/json", Cookie: cookieHeader },
       body: JSON.stringify({
-        title: "Second Build", tagline: "Should be rejected.", description: "One launch per builder per week rule should block this submission entirely.",
+        title: "Second Build", tagline: "Should be accepted now.", description: "The weekly launch limit was deliberately removed, so this second submission should succeed.",
       }),
     });
-    report("duplicate weekly submission rejected", dupRes.status === 409, `status ${dupRes.status}`);
+    const dupData = dupRes.json as { slug?: string; error?: string };
+    report("second weekly submission allowed", dupRes.status === 200 && typeof dupData.slug === "string", dupData.error ?? dupData.slug);
+    // Remove the extra launch so reruns start from the same state.
+    if (dupData.slug) {
+      await db.project.deleteMany({ where: { slug: dupData.slug } });
+    }
 
     // own-project vote block: vote own project
     if (submitData.slug) {
       const ownProject = await db.project.findUnique({ where: { slug: submitData.slug } });
       if (ownProject) {
+        // New non-admin submissions start unapproved (82c77ce).
+        report("new submission starts unapproved", ownProject.approved === false, `approved=${ownProject.approved}`);
+        // Approve directly in the DB (as an admin would) so the self-vote
+        // rule is exercised in isolation, then restore the pending state.
+        await db.project.update({ where: { id: ownProject.id }, data: { approved: true } });
         const ownVote = await api(`/api/projects/${ownProject.id}/vote`, { method: "POST", headers: { Cookie: cookieHeader } });
         report("self-vote blocked", ownVote.status === 403, `status ${ownVote.status}`);
+        await db.project.update({ where: { id: ownProject.id }, data: { approved: false } });
       }
     }
 
