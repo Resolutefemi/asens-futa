@@ -9,6 +9,13 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
+  const project = await db.project.findUnique({
+    where: { id },
+    select: { approved: true, disqualified: true },
+  });
+  if (!project || project.disqualified || !project.approved) {
+    return NextResponse.json({ error: "Project not found." }, { status: 404 });
+  }
   const comments = await db.comment.findMany({
     where: { projectId: id },
     orderBy: { createdAt: "asc" },
@@ -35,9 +42,9 @@ export async function POST(
   const { id } = await params;
   const project = await db.project.findUnique({
     where: { id },
-    select: { id: true, disqualified: true },
+    select: { id: true, approved: true, disqualified: true },
   });
-  if (!project || project.disqualified) {
+  if (!project || project.disqualified || !project.approved) {
     return NextResponse.json({ error: "Project not found." }, { status: 404 });
   }
   const body = (await req.json()) as { body?: string };

@@ -66,7 +66,7 @@ export async function GET(
     },
   });
 
-  if (!project || project.disqualified) {
+  if (!project || project.disqualified || !project.approved) {
     return NextResponse.json({ error: "Project not found." }, { status: 404 });
   }
 

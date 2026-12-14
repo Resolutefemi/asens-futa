@@ -62,7 +62,7 @@ export async function GET(
     where: { matricNumber: normalized },
     include: {
       projects: {
-        where: { disqualified: false },
+        where: { approved: true, disqualified: false },
         select: { _count: { select: { votes: true } } },
       },
       _count: { select: { wins: true } },

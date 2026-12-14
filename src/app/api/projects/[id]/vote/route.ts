@@ -22,7 +22,7 @@ export async function POST(
     where: { id },
     include: { cycle: { select: { id: true, status: true, endDate: true } } },
   });
-  if (!project || project.disqualified) {
+  if (!project || project.disqualified || !project.approved) {
     return NextResponse.json({ error: "Project not found." }, { status: 404 });
   }
 

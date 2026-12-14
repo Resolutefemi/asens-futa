@@ -74,7 +74,7 @@ export function monthName(month: number): string {
 
 async function crownWinner(cycleId: string) {
   const top = await db.project.findFirst({
-    where: { cycleId, disqualified: false },
+    where: { cycleId, approved: true, disqualified: false },
     orderBy: [{ votes: { _count: "desc" } }, { createdAt: "asc" }],
     include: { votes: { select: { id: true } } },
   });

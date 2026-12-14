@@ -24,25 +24,33 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await db.project.findUnique({
     where: { slug },
-    select: { title: true, tagline: true },
+    select: { title: true, tagline: true, approved: true, builderId: true },
   });
-  return project
-    ? {
-        title: `${project.title} · ${project.tagline}`,
-        description: project.tagline,
-        openGraph: {
-          title: project.title,
-          description: project.tagline,
-          images: [`/api/og/project/${slug}`],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: project.title,
-          description: project.tagline,
-          images: [`/api/og/project/${slug}`],
-        },
-      }
-    : { title: "Project not found" };
+  if (!project) return { title: "Project not found" };
+
+  // Unapproved submissions must not leak through metadata/OG tags.
+  if (!project.approved) {
+    const viewer = await getCurrentStudent();
+    if (!viewer || (viewer.id !== project.builderId && !viewer.isAdmin)) {
+      return { title: "Project not found" };
+    }
+  }
+
+  return {
+    title: `${project.title} · ${project.tagline}`,
+    description: project.tagline,
+    openGraph: {
+      title: project.title,
+      description: project.tagline,
+      images: [`/api/og/project/${slug}`],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.tagline,
+      images: [`/api/og/project/${slug}`],
+    },
+  };
 }
 
 export default async function ProjectPage({

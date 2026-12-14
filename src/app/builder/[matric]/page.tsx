@@ -58,8 +58,10 @@ export default async function BuilderPage({
   if (!student) notFound();
 
   const viewer = await getCurrentStudent();
+  const canSeeUnapproved =
+    Boolean(viewer?.isAdmin) || (viewer !== null && viewer.id === student.id);
   const [projects, badges, active] = await Promise.all([
-    getProjectsByBuilder(student.id, viewer?.id ?? null),
+    getProjectsByBuilder(student.id, viewer?.id ?? null, canSeeUnapproved),
     getWinnerBadgesFor(student.id),
     getActiveCycle(),
   ]);

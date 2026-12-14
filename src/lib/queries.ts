@@ -97,13 +97,22 @@ export async function getMonthlyLeaderboardProjects(
   return decorateProjects(raw, viewerId);
 }
 
-/** All projects of a builder across every week (portfolio grid). */
+/**
+ * All projects of a builder across every week (portfolio grid).
+ * Unapproved submissions stay hidden from the public — only the builder
+ * themselves and admins pass `canSeeUnapproved`.
+ */
 export async function getProjectsByBuilder(
   builderId: string,
-  viewerId: string | null
+  viewerId: string | null,
+  canSeeUnapproved = false
 ): Promise<RankedProject[]> {
   const raw = await db.project.findMany({
-    where: { builderId, disqualified: false },
+    where: {
+      builderId,
+      disqualified: false,
+      ...(canSeeUnapproved ? {} : { approved: true }),
+    },
     include: { ...projectInclude, votes: { select: { studentId: true } } },
   });
   const badges = await db.winnerBadge.findMany({
@@ -289,7 +298,11 @@ export async function getArchiveFacets() {
   const months = Array.from(new Set(cycles.map((c) => c.month))).sort((a, b) => a - b);
   const weeks = Array.from(new Set(cycles.map((c) => c.weekNumber))).sort((a, b) => b - a);
   const projects = await db.project.findMany({
-    where: { cycle: { status: "ARCHIVED" } },
+    where: {
+      cycle: { status: "ARCHIVED" },
+      approved: true,
+      disqualified: false,
+    },
     select: { techStack: true },
   });
   const techs = Array.from(
@@ -335,7 +348,7 @@ export async function getBuildersDirectory(): Promise<BuilderDirectoryEntry[]> {
         githubUsername: true,
         techStack: true,
         projects: {
-          where: { disqualified: false },
+          where: { approved: true, disqualified: false },
           select: {
             cycleId: true,
             _count: { select: { votes: true } },
