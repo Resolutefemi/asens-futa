@@ -16,6 +16,14 @@ enum CycleStatus {
   ARCHIVED
 }
 
+// Lifecycle of a cycle's AI Featured Pick. PENDING is reserved for a
+// future approval-first publish mode; v1 auto-publishes at rollover.
+enum FeaturedPickStatus {
+  PENDING
+  PUBLISHED
+  RETRACTED
+}
+
 // ── Students ────────────────────────────────────────────────
 // Identity = verified matriculation number (SEN/XX/XXXX).
 // No passwords: accounts are created through ID-card verification.
@@ -54,8 +62,21 @@ model Cycle {
   endDate    DateTime    @unique
   status     CycleStatus @default(ACTIVE)
 
-  projects Project[]
-  winner   WinnerBadge?
+  // AI Featured Pick for the week this cycle closes. Released at
+  // rollover (Monday 00:00 WAT) as its own spotlight — community votes
+  // still crown the Builder of the Week via WinnerBadge. `featuredAt`
+  // is pinned to endDate on auto-publish so the release reads 00:00
+  // even if rollover runs lazily a minute later.
+  featuredProjectId String?             @unique
+  featuredReason    String?
+  featuredScores    Json?
+  featuredScore     Float?
+  featuredStatus    FeaturedPickStatus?
+  featuredAt        DateTime?
+
+  projects       Project[]
+  winner         WinnerBadge?
+  featuredProject Project?         @relation("CycleFeaturedProject", fields: [featuredProjectId], references: [id], onDelete: SetNull)
 }
 
 // ── Projects ────────────────────────────────────────────────
@@ -73,6 +94,12 @@ model Project {
   screenshotIds    String[] @default([])
   approved         Boolean  @default(true)
   disqualified     Boolean  @default(false)
+
+  // AI-generated explainer (Slice 2 populates on admin approval).
+  // Null until generated or when AI is unavailable — never required.
+  aiSummary   String?
+  aiSummaryAt DateTime?
+
   builderId        String
   cycleId          String
   createdAt        DateTime @default(now())
@@ -83,6 +110,7 @@ model Project {
   votes    Vote[]
   comments Comment[]
   win      WinnerBadge?
+  featuredFor Cycle? @relation("CycleFeaturedProject")
 
   @@index([cycleId, disqualified])
   @@index([builderId])
