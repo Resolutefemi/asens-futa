@@ -1,4 +1,5 @@
 import { db } from "./db";
+import { judgeAndPublishFeaturedPick } from "./featured";
 
 /**
  * Weekly cycle engine.
@@ -108,6 +109,11 @@ async function archiveEndedCycles(now: Date): Promise<number> {
         data: { status: "ARCHIVED" },
       });
     });
+    // AI Featured Pick for the closed week. Runs after the archive
+    // transaction commits, so the slow AI call is never inside it and a
+    // judging failure can never block archiving/crowning. Fail-soft:
+    // no eligible projects / AI down / below threshold = no pick.
+    await judgeAndPublishFeaturedPick({ id: cycle.id, endDate: cycle.endDate });
     count += 1;
   }
   return count;
