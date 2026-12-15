@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
 import { isValidMediaRef } from "@/lib/media";
 import { isValidHttpUrl } from "@/lib/utils";
+import { ensureProjectExplainer } from "@/lib/explainers";
 import { DISCIPLINE_TRACKS } from "@/lib/excos";
 
 const VALID_TRACKS = new Set(DISCIPLINE_TRACKS.map((t) => t.code));
@@ -126,8 +127,16 @@ export async function PATCH(
       repoUrl: repoUrl || null,
       thumbnailMediaId: thumbnailMediaId || null,
       screenshotIds,
+      // Any edit invalidates the previous explainer; it regenerates
+      // below when the launch is (still) approved, or on approval.
+      aiSummary: null,
+      aiSummaryAt: null,
     },
   });
+
+  if (updated.approved) {
+    await ensureProjectExplainer(updated.id);
+  }
 
   return NextResponse.json({ ok: true, slug: updated.slug, id: updated.id });
 }

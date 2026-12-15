@@ -153,6 +153,19 @@ export default async function ProjectPage({
             <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground sm:text-[15px] [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_h1]:font-display [&_h1]:text-lg [&_h1]:font-medium [&_h2]:font-display [&_h2]:text-base [&_h2]:font-medium [&_h3]:text-sm [&_h3]:font-medium [&_li]:ml-5 [&_ol]:list-decimal [&_pre]:overflow-x-auto [&_pre]:rounded-2xl [&_pre]:bg-muted [&_pre]:p-3 [&_ul]:list-disc">
               <ReactMarkdown>{project.description}</ReactMarkdown>
             </div>
+            {project.approved && project.aiSummary && (
+              <div className="mt-6 border-t border-border pt-5">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
+                  AI explainer
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {project.aiSummary}
+                </p>
+                <p className="mt-2 text-[11px] text-subtle">
+                  Generated summary — the builder&apos;s description above is the source of truth.
+                </p>
+              </div>
+            )}
             {project.techStack.length > 0 && (
               <>
                 <h3 className="mt-6 text-sm font-medium uppercase tracking-[0.14em] text-muted-foreground">

@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
 import { getActiveCycle } from "@/lib/cycles";
 import { isValidMediaRef } from "@/lib/media";
+import { ensureProjectExplainer } from "@/lib/explainers";
 import { isValidHttpUrl, slugify, randomSuffix } from "@/lib/utils";
 import { DISCIPLINE_TRACKS } from "@/lib/excos";
 
@@ -145,10 +146,17 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  // Admin submissions are auto-approved, so they get their explainer
+  // now; everyone else's generates when an admin approves. Fail-soft.
+  const aiSummary = project.approved
+    ? await ensureProjectExplainer(project.id)
+    : project.aiSummary;
+
   return NextResponse.json({
     ok: true,
     slug: project.slug,
     id: project.id,
     approved: project.approved,
+    aiSummary,
   });
 }

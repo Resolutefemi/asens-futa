@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getCurrentStudent } from "@/lib/auth";
+import { ensureProjectExplainer } from "@/lib/explainers";
 
 export const runtime = "nodejs";
 
@@ -22,9 +23,14 @@ export async function PATCH(
   const updated = await db.project.update({
     where: { id },
     data: { approved: Boolean(body.approved) },
-    select: { id: true, approved: true },
+    select: { id: true, approved: true, aiSummary: true },
   });
-  return NextResponse.json({ ok: true, project: updated });
+  // Approving generates the AI explainer (idempotent, fail-soft): a
+  // missing summary never blocks or reverses the moderation decision.
+  const aiSummary = updated.approved
+    ? (await ensureProjectExplainer(updated.id)) ?? updated.aiSummary
+    : updated.aiSummary;
+  return NextResponse.json({ ok: true, project: { ...updated, aiSummary } });
 }
 
 /** Directorate moderation: remove spam or off-topic submissions. */
